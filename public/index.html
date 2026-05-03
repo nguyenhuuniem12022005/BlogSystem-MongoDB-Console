@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BlogSystem MongoDB Console</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>BlogSystem MongoDB Console</h1>
+      </div>
+      <div class="status" id="connectionStatus">Checking connection...</div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar">
+        <section class="panel">
+          <div class="panelTitle">Connection</div>
+          <label class="fieldLabel" for="databaseInput">Database</label>
+          <input id="databaseInput" class="textInput" value="BlogMangements" />
+          <button id="refreshButton" class="secondaryButton" type="button">Refresh Data</button>
+        </section>
+
+        <section class="panel">
+          <div class="panelTitle">Sample Data</div>
+          <div id="collectionSummary" class="collectionSummary">Loading...</div>
+          <div id="collectionList" class="collectionList">Loading...</div>
+        </section>
+
+        <section class="panel">
+          <div class="panelTitle">Query Templates</div>
+          <div id="sampleList" class="sampleList"></div>
+        </section>
+      </aside>
+
+      <section class="editorArea">
+        <div class="queryHeader">
+          <div>
+            <h2>Query Editor</h2>
+          </div>
+          <div class="actions">
+            <button id="formatButton" class="secondaryButton noMargin" type="button">Format</button>
+            <button id="runButton" class="primaryButton" type="button">Execute</button>
+          </div>
+        </div>
+
+        <textarea id="queryEditor" spellcheck="false">await db.posts.find({ status: "published" }).sort({ published_at: -1 }).limit(5).toArray()</textarea>
+
+        <div class="resultHeader">
+          <div class="executionSummary">
+            <div id="queryStatus" class="queryStatus neutral">Not run</div>
+            <div class="metricBox">
+              <span>Execution Time</span>
+              <strong id="executionTime">-</strong>
+            </div>
+            <div class="metricBox">
+              <span>Result</span>
+              <strong id="resultCount">-</strong>
+            </div>
+          </div>
+          <div class="viewToggle">
+            <button class="toggleButton active" data-view="json" type="button">JSON</button>
+            <button class="toggleButton" data-view="table" type="button">Table</button>
+            <button class="toggleButton" data-view="logs" type="button">Logs</button>
+          </div>
+        </div>
+
+        <div id="errorBox" class="errorBox hidden"></div>
+        <pre id="jsonResult" class="resultView"></pre>
+        <div id="tableResult" class="tableResult hidden"></div>
+        <pre id="logResult" class="resultView hidden"></pre>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
